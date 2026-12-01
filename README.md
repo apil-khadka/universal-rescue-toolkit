@@ -19,7 +19,7 @@ The manager never formats or repartitions a drive, installs Ventoy, selects a ra
 - JSON is the source of truth for component metadata, checksums, versions, profiles, provenance, and installed payloads.
 - `manifest.schema.json` provides editor validation and completion without adding a runtime dependency.
 - Python 3.10 or newer is required, and the manager uses only the standard library.
-- The manager source is MIT-licensed; downloaded operating-system images and utilities retain their own licenses.
+- Project code and documentation are licensed under Apache License 2.0; downloaded operating-system images and utilities retain their publishers' licenses.
 - GnuPG is required for components whose manifest configures a signed checksum or artifact.
 - Capacity profiles can set their own reserve, while the 64 GB profile and general-purpose operations preserve the original 8 GB reserve.
 

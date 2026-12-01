@@ -33,6 +33,6 @@ Tests use temporary directories and local fixtures; they must not format physica
 
 ## License and provenance
 
-Project source code is licensed under MIT.
+Project code and documentation are licensed under Apache License 2.0.
 
 Downloaded operating systems and utilities retain their publishers' licenses and must be reviewed independently.
