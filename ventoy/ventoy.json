@@ -1,0 +1,65 @@
+{
+  "control": [
+    {
+      "VTOY_DEFAULT_MENU_MODE": "1"
+    },
+    {
+      "VTOY_FILT_DOT_UNDERSCORE_FILE": "1"
+    },
+    {
+      "VTOY_WIN11_BYPASS_CHECK": "0"
+    },
+    {
+      "VTOY_WIN11_BYPASS_NRO": "0"
+    },
+    {
+      "VTOY_SECURE_BOOT_POLICY": "1"
+    },
+    {
+      "VTOY_WIN_UEFI_RES_LOCK": "3"
+    }
+  ],
+  "theme": {
+    "file": "/ventoy/theme/UniversalRescue/theme.txt",
+    "gfxmode": "1024x768",
+    "display_mode": "GUI"
+  },
+  "menu_alias": [
+    {
+      "dir": "/UniversalRescue/Operating_Systems/Windows",
+      "alias": "Windows Install and Recovery"
+    },
+    {
+      "dir": "/UniversalRescue/Operating_Systems/Linux",
+      "alias": "Linux Installers"
+    },
+    {
+      "dir": "/UniversalRescue/Windows_Recovery",
+      "alias": "Windows Recovery"
+    },
+    {
+      "dir": "/UniversalRescue/Linux_Recovery",
+      "alias": "Linux Recovery"
+    },
+    {
+      "dir": "/UniversalRescue/Backup_and_Recovery",
+      "alias": "Backup and Data Recovery"
+    },
+    {
+      "dir": "/UniversalRescue/Partition_Tools",
+      "alias": "Partition and Storage Tools"
+    },
+    {
+      "dir": "/UniversalRescue/Hardware_Diagnostics",
+      "alias": "Hardware Diagnostics"
+    },
+    {
+      "dir": "/UniversalRescue/Network_and_Security",
+      "alias": "Network and Security"
+    },
+    {
+      "dir": "/UniversalRescue/PortableApps",
+      "alias": "Portable Applications"
+    }
+  ]
+}

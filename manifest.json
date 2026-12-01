@@ -1,0 +1,979 @@
+{
+  "$schema": "./manifest.schema.json",
+  "schema_version": 1,
+  "toolkit": {
+    "name": "Universal Rescue Toolkit",
+    "release_date": "2026-12-01",
+    "data_directory": "UniversalRescue",
+    "ventoy_configuration": "ventoy/ventoy.json",
+    "default_capacity_bytes": 62430000000,
+    "reserve_bytes": 8000000000,
+    "filesystem": "exFAT",
+    "supported_manager_platforms": [
+      "macOS",
+      "Linux",
+      "Windows"
+    ]
+  },
+  "profiles": {
+    "essential": {
+      "name": "Essential",
+      "description": "Core Linux rescue and standalone memory diagnostics; add OS installers separately.",
+      "components": [
+        "systemrescue",
+        "memtest86plus"
+      ]
+    },
+    "standard": {
+      "name": "Standard",
+      "description": "Essential recovery plus graphical imaging and portable Windows file recovery; OS installers are user-selected.",
+      "components": [
+        "systemrescue",
+        "memtest86plus",
+        "rescuezilla",
+        "testdisk-win64"
+      ],
+      "default": true
+    },
+    "developer": {
+      "name": "Developer",
+      "description": "Standard plus portable Linux file recovery and an optional bootloader recovery image.",
+      "components": [
+        "systemrescue",
+        "memtest86plus",
+        "rescuezilla",
+        "testdisk-win64",
+        "testdisk-linux-x64",
+        "supergrub2"
+      ]
+    },
+    "8gb": {
+      "name": "8 GB USB",
+      "description": "Capacity-targeted kit for nominal 8 GB USB drives: Standard recovery tools, Linux Mint Xfce, and the legacy BIOS diagnostic image UBCD. Keeps a 256 MB reserve; actual mounted free space must pass the plan.",
+      "target_capacity_bytes": 8000000000,
+      "reserve_bytes": 256000000,
+      "components": [
+        "systemrescue",
+        "memtest86plus",
+        "rescuezilla",
+        "testdisk-win64",
+        "linuxmint-xfce",
+        "ubcd"
+      ]
+    },
+    "16gb": {
+      "name": "16 GB USB",
+      "description": "Standard recovery tools, Linux Mint Xfce, and Windows 11 x64 installation media. Leaves out the legacy UBCD image to fit the Windows installer, and uses a 512 MB reserve.",
+      "target_capacity_bytes": 16000000000,
+      "reserve_bytes": 512000000,
+      "components": [
+        "systemrescue",
+        "memtest86plus",
+        "rescuezilla",
+        "testdisk-win64",
+        "linuxmint-xfce",
+        "windows-11-x64"
+      ]
+    },
+    "64gb": {
+      "name": "64 GB USB",
+      "description": "The 16 GB kit plus specialist imaging, legacy BIOS diagnostics, Linux installers, and authorized security assessment. Keeps the original 8 GB free-space reserve; Kali requires --allow-risky.",
+      "target_capacity_bytes": 64000000000,
+      "reserve_bytes": 8000000000,
+      "components": [
+        "systemrescue",
+        "memtest86plus",
+        "rescuezilla",
+        "testdisk-win64",
+        "linuxmint-xfce",
+        "windows-11-x64",
+        "clonezilla",
+        "ubcd",
+        "testdisk-linux-x64",
+        "nixos-graphical",
+        "zorin-lite",
+        "kali-live",
+        "fedora-workstation",
+        "pop-os-x64",
+        "pop-os-nvidia-x64"
+      ]
+    },
+    "custom": {
+      "name": "Custom",
+      "description": "Install only explicitly selected components from the component catalog.",
+      "components": []
+    }
+  },
+  "ventoy": {
+    "image_list": [],
+    "image_blacklist": [],
+    "conf_replace": [],
+    "conf_replace_legacy": [],
+    "conf_replace_uefi": [],
+    "persistence": []
+  },
+  "components": [
+    {
+      "id": "systemrescue",
+      "name": "SystemRescue",
+      "description": "General-purpose Linux rescue environment with partitioning, filesystem, imaging, memory, and network utilities.",
+      "category": "Linux_Recovery",
+      "current_installed_version": null,
+      "latest_available_version": "13.03",
+      "website": "https://www.system-rescue.org/",
+      "download_source": {
+        "url": "https://fastly-cdn.system-rescue.org/releases/13.03/systemrescue-13.03-amd64.iso",
+        "download_page": "https://www.system-rescue.org/Download/",
+        "checksum_url": "https://www.system-rescue.org/releases/13.03/systemrescue-13.03-amd64.iso.sha256",
+        "sha256": "b71b98ba6b92145524cb1a72206b9888a59861ad6fb05d127faf618ca0136891",
+        "signature": {
+          "url": "https://www.system-rescue.org/releases/13.03/systemrescue-13.03-amd64.iso.asc",
+          "key_url": "https://www.system-rescue.org/security/signing-keys/gnupg-pubkey-fdupoux-20210704-v001.pem",
+          "fingerprint": "0FF11AF081E98345594812037091115F8320B897",
+          "target": "artifact"
+        },
+        "filename": "systemrescue-13.03-amd64.iso",
+        "artifact_type": "file"
+      },
+      "expected_size_bytes": 1434451968,
+      "size_is_estimate": false,
+      "license": "GPL-3.0 for project sources; bundled packages retain their own licenses.",
+      "supported_architectures": [
+        "x86_64"
+      ],
+      "bios_compatibility": "supported",
+      "uefi_compatibility": "supported",
+      "secure_boot_compatibility": "verify_on_target",
+      "installation_destination": "Linux_Recovery/systemrescue",
+      "update_method": "Official versioned ISO, SHA-256 sidecar, and detached GPG signature.",
+      "release_check": {
+        "type": "versioned",
+        "url": "https://www.system-rescue.org/Download/",
+        "pattern": "SystemRescue\\s+([0-9]+(?:\\.[0-9]+){1,2})\\s+for\\s+amd64",
+        "size_budget_bytes": 2000000000,
+        "download_size_budget_bytes": 2000000000,
+        "templates": {
+          "url": "https://fastly-cdn.system-rescue.org/releases/{version}/systemrescue-{version}-amd64.iso",
+          "filename": "systemrescue-{version}-amd64.iso",
+          "checksum_url": "https://www.system-rescue.org/releases/{version}/systemrescue-{version}-amd64.iso.sha256",
+          "signature_url": "https://www.system-rescue.org/releases/{version}/systemrescue-{version}-amd64.iso.asc"
+        }
+      },
+      "dependencies": [],
+      "known_limitations": [
+        "The listed release is an x86_64 live environment; verify required tools against the official package list.",
+        "Secure Boot behavior depends on firmware and the exact release."
+      ],
+      "profiles": [
+        "essential",
+        "standard",
+        "developer",
+        "8gb",
+        "16gb",
+        "64gb"
+      ],
+      "status": "supported",
+      "risk_acknowledgement_required": false,
+      "installed": null
+    },
+    {
+      "id": "memtest86plus",
+      "name": "Memtest86+",
+      "description": "Standalone open-source memory diagnostics; the archive contains an ISO suitable for Ventoy.",
+      "category": "Hardware_Diagnostics",
+      "current_installed_version": null,
+      "latest_available_version": "9.00",
+      "website": "https://memtest.org/",
+      "download_source": {
+        "url": "https://memtest.org/download/v9.00/mt86plus_9.00_x86_64.grub.iso.zip",
+        "download_page": "https://memtest.org/",
+        "checksum_url": "https://memtest.org/download/v9.00/sha256sum.txt",
+        "sha256": "15b80394dadceabbd348265268f5bf91d24991f0c396a0ee1642df775d76033e",
+        "filename": "mt86plus_9.00_x86_64.grub.iso.zip",
+        "artifact_type": "zip_member",
+        "archive_member": "mt86plus_9.00_x86_64.grub.iso",
+        "output_filename": "memtest86plus-9.00-x86_64.iso",
+        "max_extracted_bytes": 67108864
+      },
+      "expected_size_bytes": 67108864,
+      "download_size_budget_bytes": 67108864,
+      "size_is_estimate": true,
+      "license": "GNU GPL-2.0.",
+      "supported_architectures": [
+        "x86",
+        "x86_64"
+      ],
+      "bios_compatibility": "supported",
+      "uefi_compatibility": "supported",
+      "secure_boot_compatibility": "supported_with_non_microsoft_ca",
+      "installation_destination": "Hardware_Diagnostics/memtest86plus",
+      "update_method": "Official versioned ZIP with published SHA-256.",
+      "release_check": {
+        "type": "versioned",
+        "url": "https://memtest.org/",
+        "pattern": "Memtest86\\+\\s+v([0-9]+\\.[0-9]+)",
+        "size_budget_bytes": 67108864,
+        "download_size_budget_bytes": 67108864,
+        "templates": {
+          "url": "https://memtest.org/download/v{version}/mt86plus_{version}_x86_64.grub.iso.zip",
+          "filename": "mt86plus_{version}_x86_64.grub.iso.zip",
+          "checksum_url": "https://memtest.org/download/v{version}/sha256sum.txt",
+          "checksum_filename": "mt86plus_{version}_x86_64.grub.iso.zip",
+          "archive_member": "mt86plus_{version}_x86_64.grub.iso",
+          "output_filename": "memtest86plus-{version}-x86_64.iso"
+        }
+      },
+      "dependencies": [],
+      "known_limitations": [
+        "Version 9.00 is signed by a project CA, not Microsoft; firmware may require enrolling that CA or disabling Secure Boot.",
+        "Some USB keyboards and firmware combinations may not work."
+      ],
+      "profiles": [
+        "essential",
+        "standard",
+        "developer",
+        "8gb",
+        "16gb",
+        "64gb"
+      ],
+      "status": "supported",
+      "risk_acknowledgement_required": false,
+      "installed": null
+    },
+    {
+      "id": "rescuezilla",
+      "name": "Rescuezilla",
+      "description": "Graphical disk imaging, cloning, and restore environment with Clonezilla image compatibility.",
+      "category": "Backup_and_Recovery",
+      "current_installed_version": null,
+      "latest_available_version": "2.6.2",
+      "website": "https://rescuezilla.com/",
+      "download_source": {
+        "url": "https://github.com/rescuezilla/rescuezilla/releases/download/2.6.2/rescuezilla-2.6.2-64bit.resolute.iso",
+        "download_page": "https://github.com/rescuezilla/rescuezilla/releases/tag/2.6.2",
+        "sha256": "20dfdad31d3da56b8dd3978159721f19071916f65e123003a850fdecec85ae3f",
+        "filename": "rescuezilla-2.6.2-64bit.resolute.iso",
+        "artifact_type": "file"
+      },
+      "expected_size_bytes": 1722134528,
+      "size_is_estimate": false,
+      "license": "GNU GPL; bundled packages retain their own licenses.",
+      "supported_architectures": [
+        "x86_64"
+      ],
+      "bios_compatibility": "verify_on_target",
+      "uefi_compatibility": "verify_on_target",
+      "secure_boot_compatibility": "verify_on_target",
+      "installation_destination": "Backup_and_Recovery/rescuezilla",
+      "update_method": "Official GitHub release asset with published SHA-256 asset digest.",
+      "release_check": {
+        "type": "github_release_asset",
+        "url": "https://api.github.com/repos/rescuezilla/rescuezilla/releases/latest",
+        "field": "tag_name",
+        "asset_pattern": "^rescuezilla-(?P<version>[0-9]+\\.[0-9]+(?:\\.[0-9]+)?)-64bit\\.resolute\\.iso$"
+      },
+      "dependencies": [],
+      "known_limitations": [
+        "Requires a separate destination disk with enough space for backups.",
+        "Firmware boot compatibility should be tested on target hardware."
+      ],
+      "profiles": [
+        "standard",
+        "developer",
+        "8gb",
+        "16gb",
+        "64gb"
+      ],
+      "status": "supported",
+      "risk_acknowledgement_required": false,
+      "installed": null
+    },
+    {
+      "id": "linuxmint-xfce",
+      "name": "Linux Mint Xfce",
+      "description": "Lightweight desktop installer and live environment for x86_64 systems.",
+      "category": "Operating_Systems/Linux",
+      "current_installed_version": null,
+      "latest_available_version": "22.3",
+      "website": "https://linuxmint.com/download.php",
+      "download_source": {
+        "url": "https://pub.linuxmint.io/stable/22.3/linuxmint-22.3-xfce-64bit.iso",
+        "download_page": "https://www.linuxmint.com/edition.php?id=327",
+        "checksum_url": "https://mirrors.kernel.org/linuxmint/stable/22.3/sha256sum.txt",
+        "sha256": "45a835b5dddaf40e84d776549e0b19b3fbd49673b6cc6434ebddbfcd217df776",
+        "checksum_filename": "linuxmint-22.3-xfce-64bit.iso",
+        "signature": {
+          "url": "https://mirrors.kernel.org/linuxmint/stable/22.3/sha256sum.txt.gpg",
+          "key_url": "https://keys.openpgp.org/vks/v1/by-fingerprint/27DEB15644C6B3CF3BD7D291300F846BA25BAE09",
+          "fingerprint": "27DEB15644C6B3CF3BD7D291300F846BA25BAE09",
+          "target": "checksum"
+        },
+        "filename": "linuxmint-22.3-xfce-64bit.iso",
+        "artifact_type": "file"
+      },
+      "expected_size_bytes": 3200000000,
+      "size_is_estimate": true,
+      "license": "Most packages are open source; Linux Mint trademarks remain reserved.",
+      "supported_architectures": [
+        "x86_64"
+      ],
+      "bios_compatibility": "supported",
+      "uefi_compatibility": "supported",
+      "secure_boot_compatibility": "verify_on_target",
+      "installation_destination": "Operating_Systems/Linux/linuxmint-xfce",
+      "update_method": "Official mirror image, SHA-256 sums, and signed checksum list.",
+      "release_check": {
+        "type": "versioned",
+        "url": "https://linuxmint.com/download.php",
+        "pattern": "Linux Mint\\s+([0-9]+\\.[0-9]+)",
+        "size_budget_bytes": 3200000000,
+        "templates": {
+          "url": "https://pub.linuxmint.io/stable/{version}/linuxmint-{version}-xfce-64bit.iso",
+          "filename": "linuxmint-{version}-xfce-64bit.iso",
+          "checksum_url": "https://mirrors.kernel.org/linuxmint/stable/{version}/sha256sum.txt",
+          "checksum_filename": "linuxmint-{version}-xfce-64bit.iso",
+          "signature_url": "https://mirrors.kernel.org/linuxmint/stable/{version}/sha256sum.txt.gpg"
+        }
+      },
+      "dependencies": [],
+      "known_limitations": [
+        "The official page describes Xfce as lighter than Cinnamon but does not guarantee acceptable performance on every 4 GB machine.",
+        "Use the official integrity/authenticity instructions when refreshing the checksum metadata."
+      ],
+      "profiles": [
+        "8gb",
+        "16gb",
+        "64gb"
+      ],
+      "status": "supported",
+      "risk_acknowledgement_required": false,
+      "installed": null
+    },
+    {
+      "id": "windows-11-x64",
+      "name": "Windows 11 x64 Installation and Recovery Media",
+      "description": "Microsoft consumer multi-edition x64 installation media; includes Windows Setup and recovery entry points.",
+      "category": "Operating_Systems/Windows",
+      "current_installed_version": null,
+      "latest_available_version": "26H2",
+      "website": "https://www.microsoft.com/en-us/software-download/windows11",
+      "download_source": {
+        "manual": true,
+        "url": null,
+        "download_page": "https://www.microsoft.com/en-us/software-download/windows11",
+        "sha256": "bd4307df32bc8af33b39ccecb1174aeb345386630f89a2b86c7a4e36b55ea650",
+        "checksum_source": "Microsoft's published English 64-bit SHA-256 table on the download page.",
+        "filename": "Windows11_26H2_English_x64.iso",
+        "artifact_type": "file"
+      },
+      "expected_size_bytes": 8500000000,
+      "size_is_estimate": true,
+      "license": "Microsoft proprietary software; installation and activation require applicable Microsoft license terms.",
+      "supported_architectures": [
+        "x86_64"
+      ],
+      "bios_compatibility": "not_supported_for_official_windows_11_installation",
+      "uefi_compatibility": "supported",
+      "secure_boot_compatibility": "verify_on_target",
+      "installation_destination": "Operating_Systems/Windows/windows-11-x64",
+      "update_method": "Manually download from Microsoft's current language/edition flow, verify against the matching official SHA-256, then import.",
+      "release_check": {
+        "type": "regex",
+        "url": "https://www.microsoft.com/en-us/software-download/windows11",
+        "pattern": "Version\\s+([0-9]+H[12])"
+      },
+      "dependencies": [],
+      "known_limitations": [
+        "The official consumer download URL is generated dynamically and expires; this manager will not scrape or synthesize it.",
+        "The configured SHA-256 is specific to English x64 26H2 and must be refreshed from Microsoft when the image changes.",
+        "Installing Windows on unsupported hardware is not recommended by Microsoft and may affect update support."
+      ],
+      "profiles": [
+        "16gb",
+        "64gb"
+      ],
+      "status": "supported",
+      "risk_acknowledgement_required": false,
+      "installed": null
+    },
+    {
+      "id": "nixos-graphical",
+      "name": "NixOS Graphical Installer",
+      "description": "Graphical live installer for NixOS on Intel and AMD x86_64 systems.",
+      "category": "Operating_Systems/Linux",
+      "current_installed_version": null,
+      "latest_available_version": "26.05",
+      "website": "https://nixos.org/download/",
+      "download_source": {
+        "url": "https://channels.nixos.org/nixos-26.05/latest-nixos-graphical-x86_64-linux.iso",
+        "download_page": "https://nixos.org/download/",
+        "checksum_url": "https://channels.nixos.org/nixos-26.05/latest-nixos-graphical-x86_64-linux.iso.sha256",
+        "sha256": "df843b08817cab983c5264bf928f7656559fd84bf1f5257e6caad25e38e0706b",
+        "checksum_filename": null,
+        "filename": "nixos-26.05-graphical-x86_64.iso",
+        "artifact_type": "file"
+      },
+      "expected_size_bytes": 4500000000,
+      "size_is_estimate": true,
+      "license": "Open-source distribution; individual packages retain their own licenses.",
+      "supported_architectures": [
+        "x86_64"
+      ],
+      "bios_compatibility": "supported",
+      "uefi_compatibility": "supported",
+      "secure_boot_compatibility": "not_supported_without_disabling",
+      "installation_destination": "Operating_Systems/Linux/nixos-graphical",
+      "update_method": "Official NixOS channel image and adjacent SHA-256 file.",
+      "release_check": {
+        "type": "versioned",
+        "url": "https://nixos.org/download/",
+        "pattern": "the Linux distribution[\\s\\S]{0,80}Current version\\s+([0-9]+\\.[0-9]+)",
+        "size_budget_bytes": 5000000000,
+        "templates": {
+          "url": "https://channels.nixos.org/nixos-{version}/latest-nixos-graphical-x86_64-linux.iso",
+          "filename": "nixos-{version}-graphical-x86_64.iso",
+          "checksum_url": "https://channels.nixos.org/nixos-{version}/latest-nixos-graphical-x86_64-linux.iso.sha256",
+          "checksum_filename": null
+        }
+      },
+      "dependencies": [],
+      "known_limitations": [
+        "This is an installer and experiment environment, not a primary rescue distribution.",
+        "The channel's SHA-256 protects integrity but is not a detached signature.",
+        "The official NixOS manual says Secure Boot may need to be disabled to boot the installer."
+      ],
+      "profiles": [
+        "64gb"
+      ],
+      "status": "supported",
+      "risk_acknowledgement_required": false,
+      "installed": null
+    },
+    {
+      "id": "zorin-lite",
+      "name": "Zorin OS 18.1 Lite",
+      "description": "Xfce-based desktop installer for older x86_64 computers.",
+      "category": "Operating_Systems/Linux",
+      "current_installed_version": null,
+      "latest_available_version": "18.1",
+      "website": "https://zorin.com/os/download/",
+      "download_source": {
+        "url": "https://zrn.co/18lite64",
+        "download_page": "https://help.zorin.com/docs/getting-started/getting-zorin-os-lite/",
+        "sha256": "b29ff7674cabb3d0698bdd0b39c1dbfc9def15f84d4a396de1ace1454c1e7a6d",
+        "checksum_source": "Official Zorin OS SHA-256 page.",
+        "filename": "Zorin-OS-18.1-Lite-64-bit.iso",
+        "artifact_type": "file"
+      },
+      "expected_size_bytes": 5000000000,
+      "size_is_estimate": true,
+      "license": "Open-source distribution with Zorin trademarks and some proprietary content; review Zorin terms.",
+      "supported_architectures": [
+        "x86_64"
+      ],
+      "bios_compatibility": "verify_on_target",
+      "uefi_compatibility": "supported",
+      "secure_boot_compatibility": "verify_on_target",
+      "installation_destination": "Operating_Systems/Linux/zorin-lite",
+      "update_method": "Official download redirect with checksum published in Zorin support documentation.",
+      "release_check": {
+        "type": "regex",
+        "url": "https://help.zorin.com/docs/getting-started/getting-zorin-os-lite/",
+        "pattern": "Download Zorin OS\\s+([0-9]+\\.[0-9]+) Lite"
+      },
+      "dependencies": [],
+      "known_limitations": [
+        "Zorin plans to sunset the Lite edition after the 17 and 18 release series; support is stated through at least June 2029.",
+        "The 18.1 direct download and hash must be refreshed together when Zorin publishes a newer point release."
+      ],
+      "profiles": [
+        "64gb"
+      ],
+      "status": "supported",
+      "risk_acknowledgement_required": false,
+      "installed": null
+    },
+    {
+      "id": "kali-live",
+      "name": "Kali Linux Live",
+      "description": "Optional live environment for authorized security assessment and network diagnostics.",
+      "category": "Network_and_Security",
+      "current_installed_version": null,
+      "latest_available_version": "2026.3",
+      "website": "https://www.kali.org/get-kali/",
+      "download_source": {
+        "url": "https://cdimage.kali.org/kali-2026.3/kali-linux-2026.3-live-amd64.iso",
+        "download_page": "https://www.kali.org/get-kali/",
+        "sha256": "93a40ef53936719119824c3f0f0742ab50a045e2e082b95e382cf9f2f1f8acbb",
+        "filename": "kali-linux-2026.3-live-amd64.iso",
+        "artifact_type": "file"
+      },
+      "expected_size_bytes": 5000000000,
+      "size_is_estimate": true,
+      "license": "Predominantly open source; bundled packages retain their own licenses.",
+      "supported_architectures": [
+        "x86_64"
+      ],
+      "bios_compatibility": "verify_on_target",
+      "uefi_compatibility": "verify_on_target",
+      "secure_boot_compatibility": "verify_on_target",
+      "installation_destination": "Network_and_Security/kali-live",
+      "update_method": "Official quarterly point-release image with published SHA-256.",
+      "release_check": {
+        "type": "regex",
+        "url": "https://www.kali.org/get-kali/",
+        "pattern": "Kali Linux\\s+([0-9]{4}\\.[0-9]+) Changelog"
+      },
+      "dependencies": [],
+      "known_limitations": [
+        "Use scanning and assessment tools only on systems and networks for which the operator has explicit authorization.",
+        "This image is optional and not required for ordinary rescue or network troubleshooting."
+      ],
+      "profiles": [
+        "64gb"
+      ],
+      "status": "supported",
+      "risk_acknowledgement_required": true,
+      "installed": null
+    },
+    {
+      "id": "supergrub2",
+      "name": "Super Grub2 Disk",
+      "description": "Small bootloader discovery and boot-recovery image for BIOS and UEFI systems.",
+      "category": "Linux_Recovery",
+      "current_installed_version": null,
+      "latest_available_version": "2.06s4",
+      "website": "https://www.supergrubdisk.org/super-grub2-disk/",
+      "download_source": {
+        "url": "https://sourceforge.net/projects/supergrub2/files/2.06s4/super_grub2_disk_2.06s4/supergrub2-classic-2.06s4-multiarch-CD.iso/download",
+        "download_page": "https://www.supergrubdisk.org/2024/07/30/super-grub2-disk-2-06s4-downloads/",
+        "sha256": "d26ee9cda990051fbe4c2b367659df5156a130a7ada29f0b4fb0e65928d8ebab",
+        "filename": "supergrub2-classic-2.06s4-multiarch-CD.iso",
+        "artifact_type": "file"
+      },
+      "expected_size_bytes": 100000000,
+      "size_is_estimate": true,
+      "license": "Open-source GRUB-based project; verify the exact release's bundled component licenses.",
+      "supported_architectures": [
+        "i386",
+        "x86_64"
+      ],
+      "bios_compatibility": "supported",
+      "uefi_compatibility": "supported",
+      "secure_boot_compatibility": "not_supported",
+      "installation_destination": "Linux_Recovery/supergrub2",
+      "update_method": "Official versioned release page and published SHA-256 list.",
+      "release_check": {
+        "type": "regex",
+        "url": "https://www.supergrubdisk.org/category/download/supergrub2diskdownload/super-grub2-disk-stable/",
+        "pattern": "Super Grub2 Disk\\s+([0-9]+\\.[0-9]+s[0-9]+) downloads"
+      },
+      "dependencies": [],
+      "known_limitations": [
+        "The listed classic CD ISO does not support Secure Boot; the project's separate multiarch USB image is Secure Boot enabled but is not selected because Ventoy compatibility was not verified.",
+        "The current stable release page is dated July 2024.",
+        "This component is opt-in and requires --allow-risky because its selected classic ISO cannot boot under Secure Boot."
+      ],
+      "profiles": [
+        "developer"
+      ],
+      "status": "opt_in_secure_boot_off",
+      "risk_acknowledgement_required": true,
+      "installed": null
+    },
+    {
+      "id": "testdisk-win64",
+      "name": "TestDisk and PhotoRec (Windows x64 portable)",
+      "description": "Portable Windows tools for partition recovery and file carving; included separately for Windows/WinPE use.",
+      "category": "PortableApps/Windows",
+      "current_installed_version": null,
+      "latest_available_version": "7.2",
+      "website": "https://www.cgsecurity.org/wiki/TestDisk_Download",
+      "download_source": {
+        "url": "https://www.cgsecurity.org/Download_and_donate.php/testdisk-7.2.win64.zip",
+        "download_page": "https://www.cgsecurity.org/wiki/TestDisk_Download",
+        "sha256": "e97e203ce77b6b1a3a37d01beccf069dc6c4632b579ffbb82ae739cdda229f38",
+        "filename": "testdisk-7.2.win64.zip",
+        "artifact_type": "zip_directory"
+      },
+      "expected_size_bytes": 100000000,
+      "download_size_budget_bytes": 100000000,
+      "size_is_estimate": true,
+      "license": "GNU GPL-2.0-or-later.",
+      "supported_architectures": [
+        "x86_64"
+      ],
+      "bios_compatibility": "not_applicable",
+      "uefi_compatibility": "not_applicable",
+      "secure_boot_compatibility": "not_applicable",
+      "installation_destination": "PortableApps/Windows/testdisk",
+      "update_method": "Official CGSecurity portable ZIP with published SHA-256.",
+      "release_check": {
+        "type": "versioned",
+        "url": "https://www.cgsecurity.org/wiki/TestDisk_Download",
+        "pattern": "TestDisk & PhotoRec\\s+([0-9]+\\.[0-9]+) \\(",
+        "size_budget_bytes": 100000000,
+        "download_size_budget_bytes": 100000000,
+        "templates": {
+          "url": "https://www.cgsecurity.org/Download_and_donate.php/testdisk-{version}.win64.zip",
+          "filename": "testdisk-{version}.win64.zip",
+          "checksum_url": "https://www.cgsecurity.org/testdisk_sha256.txt",
+          "checksum_filename": "testdisk-{version}.win64.zip"
+        }
+      },
+      "dependencies": [],
+      "known_limitations": [
+        "TestDisk and PhotoRec are also included in SystemRescue; this portable copy is useful for Windows and WinPE workflows.",
+        "Do not recover files onto the same disk being recovered."
+      ],
+      "profiles": [
+        "standard",
+        "developer",
+        "8gb",
+        "16gb",
+        "64gb"
+      ],
+      "status": "supported",
+      "risk_acknowledgement_required": false,
+      "installed": null
+    },
+    {
+      "id": "testdisk-linux-x64",
+      "name": "TestDisk and PhotoRec (Linux x86_64 portable)",
+      "description": "Official Linux x86_64 TestDisk/PhotoRec archive for extraction to a Linux-compatible filesystem.",
+      "category": "PortableApps/Linux",
+      "current_installed_version": null,
+      "latest_available_version": "7.2",
+      "website": "https://www.cgsecurity.org/wiki/TestDisk_Download",
+      "download_source": {
+        "url": "https://www.cgsecurity.org/testdisk-7.2.linux26-x86_64.tar.bz2",
+        "download_page": "https://www.cgsecurity.org/wiki/TestDisk_Download",
+        "sha256": "19669b6d36314d6e531efdf836c768574e8a556d1e9db3c8f3c4e93a5092cb1c",
+        "filename": "testdisk-7.2.linux26-x86_64.tar.bz2",
+        "artifact_type": "file"
+      },
+      "expected_size_bytes": 100000000,
+      "download_size_budget_bytes": 100000000,
+      "size_is_estimate": true,
+      "license": "GNU GPL-2.0-or-later.",
+      "supported_architectures": [
+        "x86_64"
+      ],
+      "bios_compatibility": "not_applicable",
+      "uefi_compatibility": "not_applicable",
+      "secure_boot_compatibility": "not_applicable",
+      "installation_destination": "PortableApps/Linux/testdisk",
+      "update_method": "Official CGSecurity tar.bz2 archive with published SHA-256.",
+      "release_check": {
+        "type": "versioned",
+        "url": "https://www.cgsecurity.org/wiki/TestDisk_Download",
+        "pattern": "TestDisk & PhotoRec\\s+([0-9]+\\.[0-9]+) \\(",
+        "size_budget_bytes": 100000000,
+        "download_size_budget_bytes": 100000000,
+        "templates": {
+          "url": "https://www.cgsecurity.org/testdisk-{version}.linux26-x86_64.tar.bz2",
+          "filename": "testdisk-{version}.linux26-x86_64.tar.bz2",
+          "checksum_url": "https://www.cgsecurity.org/testdisk_sha256.txt",
+          "checksum_filename": "testdisk-{version}.linux26-x86_64.tar.bz2"
+        }
+      },
+      "dependencies": [],
+      "known_limitations": [
+        "The binaries target x86_64 Linux and may depend on compatible system libraries.",
+        "TestDisk and PhotoRec are also included in SystemRescue."
+      ],
+      "profiles": [
+        "developer",
+        "64gb"
+      ],
+      "status": "supported",
+      "risk_acknowledgement_required": false,
+      "installed": null
+    },
+    {
+      "id": "hirens-bootcd-pe",
+      "name": "Hiren's BootCD PE",
+      "description": "Fan-maintained Windows PE environment containing multiple bundled third-party utilities.",
+      "category": "Windows_Recovery",
+      "current_installed_version": null,
+      "latest_available_version": "1.0.8",
+      "website": "https://www.hirensbootcd.org/",
+      "download_source": {
+        "url": "https://www.hirensbootcd.org/files/HBCD_PE_x64.iso",
+        "download_page": "https://www.hirensbootcd.org/download/",
+        "sha256": "8c4c670c9c84d6c4b5a9c32e0aa5a55d8c23de851d259207d54679ea774c2498",
+        "filename": "HBCD_PE_x64.iso",
+        "artifact_type": "file"
+      },
+      "expected_size_bytes": 3291686912,
+      "size_is_estimate": false,
+      "license": "Bundled utilities have individual licenses; official project says the image contains free, safe, legal applications.",
+      "supported_architectures": [
+        "x86_64"
+      ],
+      "bios_compatibility": "supported",
+      "uefi_compatibility": "supported",
+      "secure_boot_compatibility": "verify_on_target",
+      "installation_destination": "Windows_Recovery/hirens-bootcd-pe",
+      "update_method": "Official ISO and SHA-256; review all bundled app terms before redistribution.",
+      "release_check": {
+        "type": "regex",
+        "url": "https://www.hirensbootcd.org/download/",
+        "pattern": "Hiren's BootCD PE x64 \\(v([0-9.]+)\\)"
+      },
+      "dependencies": [],
+      "known_limitations": [
+        "Version 1.0.8 is dated March 2024 and no newer release was listed during research.",
+        "The bundle duplicates many tools and its bundled-app licenses were not individually audited.",
+        "Excluded from default profiles; downloads require --allow-risky."
+      ],
+      "profiles": [],
+      "status": "excluded_security_review",
+      "risk_acknowledgement_required": true,
+      "installed": null
+    },
+    {
+      "id": "clonezilla",
+      "name": "Clonezilla Live",
+      "description": "Expert disk imaging and cloning environment; included as a command-line alternative to Rescuezilla.",
+      "category": "Backup_and_Recovery",
+      "current_installed_version": null,
+      "latest_available_version": "3.3.5-3",
+      "website": "https://clonezilla.org/",
+      "download_source": {
+        "manual": true,
+        "url": null,
+        "download_page": "https://clonezilla.org/downloads.php",
+        "checksum_url": "https://www.clonezilla.org/downloads/stable/data/CHECKSUMS.TXT",
+        "checksum_filename": "clonezilla-live-3.3.5-3-amd64.iso",
+        "sha256": "92724d46b5b53b921665fdccaa2fdf5275c7b4f98cb4543331c3c851cbbb1885",
+        "signature": {
+          "url": "https://www.clonezilla.org/downloads/stable/data/CHECKSUMS.TXT.gpg",
+          "key_url": "https://keys.openpgp.org/vks/v1/by-fingerprint/54C0821A48715DAFD61BFCAF667857D045599AFD",
+          "fingerprint": "54C0821A48715DAFD61BFCAF667857D045599AFD",
+          "target": "checksum"
+        },
+        "filename": "clonezilla-live-3.3.5-3-amd64.iso",
+        "artifact_type": "file"
+      },
+      "expected_size_bytes": 500000000,
+      "size_is_estimate": true,
+      "license": "GNU GPL; bundled packages retain their own licenses.",
+      "supported_architectures": [
+        "x86_64"
+      ],
+      "bios_compatibility": "supported",
+      "uefi_compatibility": "supported",
+      "secure_boot_compatibility": "supported_for_amd64",
+      "installation_destination": "Backup_and_Recovery/clonezilla",
+      "update_method": "Download the stable AMD64 ISO from the official page, then import it; verify the official SHA-256 list and detached GPG signature.",
+      "release_check": {
+        "type": "regex",
+        "url": "https://clonezilla.org/downloads.php",
+        "pattern": "stable\\s*-\\s*([0-9]+\\.[0-9]+-[0-9]+)"
+      },
+      "dependencies": [],
+      "known_limitations": [
+        "This is an expert alternative to Rescuezilla and overlaps with its imaging role.",
+        "Secure Boot requires the AMD64 ISO; verify boot behavior on target firmware."
+      ],
+      "profiles": [
+        "64gb"
+      ],
+      "status": "supported",
+      "risk_acknowledgement_required": false,
+      "installed": null
+    },
+    {
+      "id": "ubcd",
+      "name": "Ultimate Boot CD",
+      "description": "Legacy BIOS diagnostic collection for older x86 computers; preserves access to classic DOS-based hardware tools.",
+      "category": "Hardware_Diagnostics/Legacy",
+      "current_installed_version": null,
+      "latest_available_version": "5.3.9",
+      "website": "https://www.ultimatebootcd.com/",
+      "download_source": {
+        "manual": true,
+        "url": null,
+        "download_page": "https://www.ultimatebootcd.com/download.html",
+        "sha256": "054c6d41cfe169de8ca93a084612793ecdacb401fb827b174d155966289f6f1b",
+        "checksum_source": "SHA-256 published on the official project download page.",
+        "filename": "ubcd539.iso",
+        "artifact_type": "file"
+      },
+      "expected_size_bytes": 803000000,
+      "size_is_estimate": true,
+      "license": "A mixture of open-source and freeware tools with different terms; review individual licenses before redistribution.",
+      "supported_architectures": [
+        "i386",
+        "x86_64"
+      ],
+      "bios_compatibility": "supported",
+      "uefi_compatibility": "not_supported",
+      "secure_boot_compatibility": "not_supported",
+      "installation_destination": "Hardware_Diagnostics/Legacy/ubcd",
+      "update_method": "Download the current ISO from an official-page-listed mirror and import it against the official SHA-256.",
+      "release_check": {
+        "type": "regex",
+        "url": "https://www.ultimatebootcd.com/download.html",
+        "pattern": "Current release:\\s*V([0-9]+\\.[0-9]+\\.[0-9]+)"
+      },
+      "dependencies": [],
+      "known_limitations": [
+        "Version 5.3.9 dates to 2020 and is included only for legacy diagnostic compatibility.",
+        "The image does not support UEFI; use SystemRescue or Memtest86+ on UEFI-only computers.",
+        "The included tools have different licenses and may not be redistributed as a separate bundle."
+      ],
+      "profiles": [
+        "8gb",
+        "64gb"
+      ],
+      "status": "supported",
+      "risk_acknowledgement_required": false,
+      "installed": null
+    },
+    {
+      "id": "fedora-workstation",
+      "name": "Fedora Workstation",
+      "description": "Current Fedora Workstation live installer for x86_64 PCs.",
+      "category": "Operating_Systems/Linux",
+      "current_installed_version": null,
+      "latest_available_version": "45",
+      "website": "https://fedoraproject.org/workstation/download/",
+      "download_source": {
+        "manual": true,
+        "url": null,
+        "download_page": "https://fedoraproject.org/workstation/download/",
+        "checksum_url": "https://dl.fedoraproject.org/pub/fedora/linux/releases/45/Workstation/x86_64/iso/Fedora-Workstation-45-1.4-x86_64-CHECKSUM",
+        "checksum_filename": "Fedora-Workstation-45-1.4-x86_64.iso",
+        "sha256": "68338c6bfe4f0d64151f2e47efe9f44a8855ad05b460e56b844fb3fa2c9a3beb",
+        "signature": {
+          "url": "https://dl.fedoraproject.org/pub/fedora/linux/releases/45/Workstation/x86_64/iso/Fedora-Workstation-45-1.4-x86_64-CHECKSUM",
+          "key_url": "https://fedoraproject.org/fedora.gpg",
+          "fingerprint": "4F50A6114CD5C6976A7F1179655A4B02F577861E",
+          "target": "checksum",
+          "format": "cleartext"
+        },
+        "filename": "Fedora-Workstation-45-1.4-x86_64.iso",
+        "artifact_type": "file"
+      },
+      "expected_size_bytes": 2900000000,
+      "size_is_estimate": true,
+      "license": "Free and open source; individual package licenses and Fedora trademarks apply.",
+      "supported_architectures": [
+        "x86_64"
+      ],
+      "bios_compatibility": "supported",
+      "uefi_compatibility": "supported",
+      "secure_boot_compatibility": "supported_with_signed_shim",
+      "installation_destination": "Operating_Systems/Linux/fedora-workstation",
+      "update_method": "Download from Fedora and import after verifying the SHA-256 against Fedora 45 signed CHECKSUM metadata.",
+      "release_check": {
+        "type": "regex",
+        "url": "https://fedoraproject.org/workstation/download/",
+        "pattern": "Download Fedora Workstation\\s+([0-9]+)"
+      },
+      "dependencies": [],
+      "known_limitations": [
+        "Fedora has a short release lifecycle; refresh this image regularly.",
+        "The checksum is protected by the Fedora 45 signing key pinned in the manifest."
+      ],
+      "profiles": [
+        "64gb"
+      ],
+      "status": "supported",
+      "risk_acknowledgement_required": false,
+      "installed": null
+    },
+    {
+      "id": "pop-os-x64",
+      "name": "Pop!_OS 26.04 LTS x86_64",
+      "description": "Generic Intel/AMD installer for Intel and AMD graphics, including older NVIDIA GPU generations.",
+      "category": "Operating_Systems/Linux",
+      "current_installed_version": null,
+      "latest_available_version": "26.04",
+      "website": "https://system76.com/download-pop/",
+      "download_source": {
+        "manual": true,
+        "url": null,
+        "download_page": "https://system76.com/download-pop/",
+        "sha256": "3588f8339cd8f7ffa7e96dc00ddea8084f0145508a040d7f96f5f5acdf59dd97",
+        "checksum_source": "SHA-256 published beside the current image on the official System76 download page.",
+        "filename": "pop-os_26.04_amd64_intel_22.iso",
+        "artifact_type": "file"
+      },
+      "expected_size_bytes": 2870000000,
+      "size_is_estimate": true,
+      "license": "Open-source distribution; individual package licenses and System76 trademarks apply.",
+      "supported_architectures": [
+        "x86_64"
+      ],
+      "bios_compatibility": "verify_on_target",
+      "uefi_compatibility": "supported",
+      "secure_boot_compatibility": "not_supported_without_disabling",
+      "installation_destination": "Operating_Systems/Linux/pop-os-x64",
+      "update_method": "Download the x86_64 generic image from System76 and import it against the official SHA-256.",
+      "release_check": {
+        "type": "regex",
+        "url": "https://system76.com/download-pop/",
+        "pattern": "Pop!_OS\\s+([0-9]+\\.[0-9]+) LTS"
+      },
+      "dependencies": [],
+      "known_limitations": [
+        "System76 requires Secure Boot to be disabled to install Pop!_OS.",
+        "The generic image targets Intel/AMD graphics and older NVIDIA GPUs; use the dedicated image for newer NVIDIA cards."
+      ],
+      "profiles": [
+        "64gb"
+      ],
+      "status": "supported",
+      "risk_acknowledgement_required": false,
+      "installed": null
+    },
+    {
+      "id": "pop-os-nvidia-x64",
+      "name": "Pop!_OS 26.04 LTS NVIDIA x86_64",
+      "description": "Dedicated Intel/AMD x86_64 installer with the NVIDIA driver for supported NVIDIA 16 Series and newer GPUs.",
+      "category": "Operating_Systems/Linux",
+      "current_installed_version": null,
+      "latest_available_version": "26.04",
+      "website": "https://system76.com/download-pop/",
+      "download_source": {
+        "manual": true,
+        "url": null,
+        "download_page": "https://system76.com/download-pop/",
+        "sha256": "ebbaf2d323c8fe49298d326840630ae58f4b52fe2b4d89fc6a94620b6c9f2171",
+        "checksum_source": "SHA-256 published beside the current NVIDIA image on the official System76 download page.",
+        "filename": "pop-os_26.04_amd64_nvidia_22.iso",
+        "artifact_type": "file"
+      },
+      "expected_size_bytes": 3510000000,
+      "size_is_estimate": true,
+      "license": "Open-source distribution; individual package licenses and System76 trademarks apply.",
+      "supported_architectures": [
+        "x86_64"
+      ],
+      "bios_compatibility": "verify_on_target",
+      "uefi_compatibility": "supported",
+      "secure_boot_compatibility": "not_supported_without_disabling",
+      "installation_destination": "Operating_Systems/Linux/pop-os-nvidia-x64",
+      "update_method": "Download the x86_64 NVIDIA image from System76 and import it against the official SHA-256.",
+      "release_check": {
+        "type": "regex",
+        "url": "https://system76.com/download-pop/",
+        "pattern": "Pop!_OS\\s+([0-9]+\\.[0-9]+) LTS"
+      },
+      "dependencies": [],
+      "known_limitations": [
+        "System76 requires Secure Boot to be disabled to install Pop!_OS.",
+        "Use this image only for supported NVIDIA 16 Series and newer GPUs; the generic image covers Intel/AMD graphics and older NVIDIA GPUs."
+      ],
+      "profiles": [
+        "64gb"
+      ],
+      "status": "supported",
+      "risk_acknowledgement_required": false,
+      "installed": null
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Universal Rescue Toolkit manifest",
+  "description": "Editor assistance for the JSON component catalog and installed inventory.",
+  "type": "object",
+  "required": ["schema_version", "toolkit", "profiles", "ventoy", "components"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"const": 1},
+    "toolkit": {
+      "type": "object",
+      "required": [
+        "name",
+        "release_date",
+        "data_directory",
+        "ventoy_configuration",
+        "default_capacity_bytes",
+        "reserve_bytes",
+        "filesystem",
+        "supported_manager_platforms"
+      ],
+      "properties": {
+        "name": {"type": "string"},
+        "release_date": {"type": "string"},
+        "data_directory": {"type": "string"},
+        "ventoy_configuration": {"type": "string"},
+        "default_capacity_bytes": {"type": "integer", "minimum": 1},
+        "reserve_bytes": {"type": "integer", "minimum": 0},
+        "filesystem": {"type": "string"},
+        "supported_manager_platforms": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "ventoy_detected_at_init": {"type": "boolean"}
+      },
+      "additionalProperties": true
+    },
+    "profiles": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["name", "description", "components"],
+        "properties": {
+          "name": {"type": "string"},
+          "description": {"type": "string"},
+          "components": {
+            "type": "array",
+            "items": {"type": "string"},
+            "uniqueItems": true
+          },
+          "default": {"type": "boolean"},
+          "target_capacity_bytes": {"type": "integer", "minimum": 1},
+          "reserve_bytes": {"type": "integer", "minimum": 0}
+        },
+        "additionalProperties": true
+      }
+    },
+    "ventoy": {
+      "type": "object",
+      "properties": {
+        "search_root": {"type": ["string", "null"]},
+        "image_list": {"type": "array", "items": {"type": "string"}},
+        "image_blacklist": {"type": "array", "items": {"type": "string"}},
+        "conf_replace": {"$ref": "#/$defs/confReplaceList"},
+        "conf_replace_legacy": {"$ref": "#/$defs/confReplaceList"},
+        "conf_replace_uefi": {"$ref": "#/$defs/confReplaceList"},
+        "persistence": {"type": "array"}
+      },
+      "additionalProperties": true
+    },
+    "components": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/component"},
+      "minItems": 1
+    }
+  },
+  "$defs": {
+    "nullableSha256": {
+      "type": ["string", "null"],
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "signature": {
+      "type": "object",
+      "required": ["url", "key_url", "fingerprint", "target"],
+      "properties": {
+        "url": {"type": "string", "pattern": "^https://"},
+        "key_url": {"type": "string", "pattern": "^https://"},
+        "fingerprint": {"type": "string", "pattern": "^(?:[a-fA-F0-9]{40}|[a-fA-F0-9]{64})$"},
+        "target": {"enum": ["artifact", "checksum"]},
+        "format": {"enum": ["detached", "cleartext"]}
+      },
+      "additionalProperties": true
+    },
+    "downloadSource": {
+      "type": "object",
+      "properties": {
+        "manual": {"type": "boolean"},
+        "url": {"type": ["string", "null"]},
+        "download_page": {"type": "string", "pattern": "^https://"},
+        "checksum_url": {"type": "string", "pattern": "^https://"},
+        "checksum_filename": {"type": ["string", "null"]},
+        "sha256": {"$ref": "#/$defs/nullableSha256"},
+        "signature": {"$ref": "#/$defs/signature"},
+        "filename": {"type": "string"},
+        "artifact_type": {
+          "enum": ["file", "zip_member", "zip_directory", "tar_bz2_directory"]
+        },
+        "archive_member": {"type": "string"},
+        "archive_root": {"type": "string"},
+        "output_filename": {"type": "string"},
+        "max_extracted_bytes": {"type": "integer", "minimum": 1},
+        "resume": {"type": "boolean"}
+      },
+      "additionalProperties": true
+    },
+    "confReplaceList": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["iso", "org", "new"],
+        "properties": {
+          "iso": {"type": "string", "pattern": "^/UniversalRescue/"},
+          "org": {"type": "string", "pattern": "^/"},
+          "new": {"type": "string", "pattern": "^/ventoy/"},
+          "img": {"const": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "installed": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "required": ["version", "path", "sha256", "payload_sha256", "verified_at"],
+          "properties": {
+            "version": {"type": "string"},
+            "path": {"type": "string"},
+            "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+            "payload_sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+            "source_size_bytes": {"type": "integer", "minimum": 0},
+            "payload_size_bytes": {"type": "integer", "minimum": 0},
+            "signature_fingerprint": {"type": ["string", "null"]},
+            "verified_at": {"type": "string"}
+          },
+          "additionalProperties": true
+        }
+      ]
+    },
+    "component": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "description",
+        "category",
+        "current_installed_version",
+        "latest_available_version",
+        "website",
+        "download_source",
+        "expected_size_bytes",
+        "license",
+        "supported_architectures",
+        "bios_compatibility",
+        "uefi_compatibility",
+        "secure_boot_compatibility",
+        "installation_destination",
+        "update_method",
+        "dependencies",
+        "known_limitations",
+        "profiles",
+        "status",
+        "risk_acknowledgement_required",
+        "installed"
+      ],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+        "name": {"type": "string"},
+        "description": {"type": "string"},
+        "category": {"type": "string"},
+        "current_installed_version": {"type": ["string", "null"]},
+        "latest_available_version": {"type": "string"},
+        "website": {"type": "string", "pattern": "^https://"},
+        "download_source": {"$ref": "#/$defs/downloadSource"},
+        "expected_size_bytes": {"type": "integer", "minimum": 0},
+        "download_size_budget_bytes": {"type": "integer", "minimum": 0},
+        "size_is_estimate": {"type": "boolean"},
+        "license": {"type": "string"},
+        "supported_architectures": {
+          "type": "array",
+          "items": {"type": "string"},
+          "minItems": 1
+        },
+        "bios_compatibility": {"type": "string"},
+        "uefi_compatibility": {"type": "string"},
+        "secure_boot_compatibility": {"type": "string"},
+        "installation_destination": {"type": "string"},
+        "update_method": {"type": "string"},
+        "release_check": {
+          "type": "object",
+          "required": ["type", "url"],
+          "properties": {
+            "type": {
+              "enum": ["regex", "versioned", "github_release", "github_release_asset"]
+            },
+            "url": {"type": "string", "pattern": "^https://"},
+            "pattern": {"type": "string"},
+            "field": {"type": "string"},
+            "asset_pattern": {"type": "string"},
+            "size_budget_bytes": {"type": "integer", "minimum": 0},
+            "download_size_budget_bytes": {"type": "integer", "minimum": 0},
+            "templates": {
+              "type": "object",
+              "properties": {
+                "url": {"type": "string", "pattern": "^https://"},
+                "filename": {"type": "string"},
+                "checksum_url": {"type": "string", "pattern": "^https://"},
+                "checksum_filename": {"type": ["string", "null"]},
+                "signature_url": {"type": "string", "pattern": "^https://"},
+                "archive_member": {"type": "string"},
+                "archive_root": {"type": "string"},
+                "output_filename": {"type": "string"}
+              },
+              "additionalProperties": true
+            }
+          },
+          "additionalProperties": true
+        },
+        "dependencies": {"type": "array", "items": {"type": "string"}},
+        "known_limitations": {"type": "array", "items": {"type": "string"}},
+        "profiles": {"type": "array", "items": {"type": "string"}},
+        "status": {"type": "string"},
+        "risk_acknowledgement_required": {"type": "boolean"},
+        "installed": {"$ref": "#/$defs/installed"}
+      },
+      "additionalProperties": true
+    }
+  }
+}

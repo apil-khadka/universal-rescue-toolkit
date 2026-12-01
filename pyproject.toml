@@ -1,0 +1,8 @@
+[project]
+name = "universal-rescue-toolkit"
+version = "0.1.0"
+description = "Cross-platform manager for a verified Ventoy rescue toolkit."
+requires-python = ">=3.10"
+dependencies = []
+license = "MIT"
+readme = "README.md"
